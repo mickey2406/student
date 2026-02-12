@@ -1,16 +1,33 @@
-<nav>
-        <a href="/">Home</a> 
-        <a href="{% url "edit_student" %}">EDIT PROFILE</a> 
-        <a href="{% url 'student_result' %}">VIEW RESULTS</a>
-        <a href="{% url 'student_attendance' %}">VIEW ATTENDANCE</a>
-        <a href="{% url 'student_notice' %}">NOTICE BOARD</a>
-        <a href="{% url 'contact_faculty' %}">CONTACT FACULTY</a>
-        <a href="{% url 'student_logout' %}">LOGOUT</a>
-</nav>
-<h2> send message to {{ faculty.name }} </h2>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Message</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <a href="/">Home</a>
+            <a href="{% url 'edit_student' %}">Edit Profile</a>
+            <a href="{% url 'student_result' %}">View Results</a>
+            <a href="{% url 'student_attendance' %}">View Attendance</a>
+            <a href="{% url 'student_notice' %}">Notice Board</a>
+            <a href="{% url 'contact_faculty' %}">Contact Faculty</a>
+            <a href="{% url 'student_logout' %}">Logout</a>
+        </nav>
 
-<form method="POST">
-    {% csrf_token %}
-    <textarea name="message"></textarea>
-    <button type="submit">Send</button>
-</form>
+        <section class="card">
+            <h2>Send Message to {{ faculty.name }}</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <label>Message</label>
+                <textarea name="message" required></textarea>
+                <button type="submit">Send</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

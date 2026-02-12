@@ -1,33 +1,40 @@
-<nav>
-        <a href="/">Home</a> 
-        <a href="{% url "edit_student" %}">EDIT PROFILE</a> 
-        <a href="{% url 'student_result' %}">VIEW RESULTS</a>
-        <a href="{% url 'student_attendance' %}">VIEW ATTENDANCE</a>
-        <a href="{% url 'student_notice' %}">NOTICE BOARD</a>
-        <a href="{% url 'contact_faculty' %}">CONTACT FACULTY</a>
-        <a href="{% url 'student_logout' %}">LOGOUT</a>
-</nav>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <a href="/">Home</a>
+            <a href="{% url 'edit_student' %}">Edit Profile</a>
+            <a href="{% url 'student_result' %}">View Results</a>
+            <a href="{% url 'student_attendance' %}">View Attendance</a>
+            <a href="{% url 'student_notice' %}">Notice Board</a>
+            <a href="{% url 'contact_faculty' %}">Contact Faculty</a>
+            <a href="{% url 'student_logout' %}">Logout</a>
+        </nav>
 
-<h1>Today's Attendance - {{ today_date }}</h1>
-<table border="1" cellpadding="8">
-    <tr>
-        <th>LECTURES</th>
-        <th>STATUS</th>
-    </tr>
-
-    <tr>
-    </tr>
-        {% for a in today_attendance %}
-    <tr>
-        <td>Lecture {{ a.lecture.number }}</td>
-        <td>
-            {% if a.present %}
-                Present
-            {% else %}
-                Absent
-            {% endif %}
-        </td>
-    </tr>
-    {% endfor %}
-</table>
+        <section class="card">
+            <h1>Today's Attendance</h1>
+            <table>
+                <tr>
+                    <th>Lecture</th>
+                    <th>Status</th>
+                </tr>
+                {% for a in today_attendance %}
+                <tr>
+                    <td>Lecture {{ a.lecture.number }}</td>
+                    <td>{% if a.present %}Present{% else %}Absent{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+    </div>
+</body>
+</html>
 

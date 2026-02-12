@@ -1,23 +1,38 @@
-<nav>
-        <a href="/">Home</a> 
-        <a href="{% url "edit_student" %}">EDIT PROFILE</a> 
-        <a href="{% url 'student_result' %}">VIEW RESULTS</a>
-        <a href="{% url 'student_attendance' %}">VIEW ATTENDANCE</a>
-        <a href="{% url 'student_notice' %}">NOTICE BOARD</a>
-        <a href="{% url 'contact_faculty' %}">CONTACT FACULTY</a>
-        <a href="{% url 'student_logout' %}">LOGOUT</a>
-</nav>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notice Board</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <a href="/">Home</a>
+            <a href="{% url 'edit_student' %}">Edit Profile</a>
+            <a href="{% url 'student_result' %}">View Results</a>
+            <a href="{% url 'student_attendance' %}">View Attendance</a>
+            <a href="{% url 'student_notice' %}">Notice Board</a>
+            <a href="{% url 'contact_faculty' %}">Contact Faculty</a>
+            <a href="{% url 'student_logout' %}">Logout</a>
+        </nav>
 
-<h1>NOTICE BOARD</h1>
-
-{% if notices %}
-    {% for n in notices %}
-        <div style="border:1px solid black; padding:10px; margin-bottom:10px;">
-            <h3>{{ n.title }}</h3>
-            <p>{{ n.message }}</p>
-            <small><b>Date:</b> {{ n.date }}</small>
-        </div>
-    {% endfor %}
-{% else %}
-    <p>NO NOTICES ARE AVAILABLE.</p>
-{% endif %}
+        <section class="card">
+            <h1>Notice Board</h1>
+            {% if notices %}
+                {% for n in notices %}
+                    <div class="notice">
+                        <h3>{{ n.title }}</h3>
+                        <p>{{ n.message }}</p>
+                        <small><b>Date:</b> {{ n.date }}</small>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="muted">No notices are available.</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>

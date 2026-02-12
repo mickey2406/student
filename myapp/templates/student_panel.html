@@ -1,22 +1,33 @@
-<h1>welcome to student panel</h1>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Panel</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <a href="/">Home</a>
+            <a href="{% url 'edit_student' %}">Edit Profile</a>
+            <a href="{% url 'student_result' %}">View Results</a>
+            <a href="{% url 'student_attendance' %}">View Attendance</a>
+            <a href="{% url 'student_notice' %}">Notice Board</a>
+            <a href="{% url 'contact_faculty' %}">Contact Faculty</a>
+            <a href="{% url 'student_logout' %}">Logout</a>
+        </nav>
 
-<nav>
-        <a href="/">Home</a> 
-        <a href="{% url "edit_student" %}">EDIT PROFILE</a> 
-        <a href="{% url 'student_result' %}">VIEW RESULTS</a>
-        <a href="{% url 'student_attendance' %}">VIEW ATTENDANCE</a>
-        <a href="{% url 'student_notice' %}">NOTICE BOARD</a>
-        <a href="{% url 'contact_faculty' %}">CONTACT FACULTY</a>
-        <a href="{% url 'student_logout' %}">LOGOUT</a>
-</nav>
-
-<h3>Your Information:</h3>
-<p><b>Name:</b> {{ student.name }}</p>
-<p><b>Roll Number:</b> {{ student.roll_number }}</p>
-<p><b>Date Of Birth:</b> {{ student.dob }}</p>
-<p><b>Department:</b> {{ student.department.name }}</p>
-<p><b>Password:</b> {{ student.password }}</p>
-
-
-
-
+        <section class="card">
+            <h1>Welcome, {{ student.name }}</h1>
+            <h3>Your Information</h3>
+            <p><b>Name:</b> {{ student.name }}</p>
+            <p><b>Roll Number:</b> {{ student.roll_number }}</p>
+            <p><b>Date Of Birth:</b> {{ student.dob }}</p>
+            <p><b>Department:</b> {{ student.department.name }}</p>
+            <p><b>Password:</b> {{ student.password }}</p>
+        </section>
+    </div>
+</body>
+</html>

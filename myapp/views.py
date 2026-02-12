@@ -2,6 +2,16 @@ from django.shortcuts import render,redirect
 from .models import *
 from datetime import date
 # Create your views here.
+
+def _get_logged_in_student(request):
+    student_id = request.session.get('student_id')
+    if not student_id:
+        return None
+    try:
+        return Student.objects.get(id=student_id)
+    except Student.DoesNotExist:
+        return None
+
 def index(request):
     return render(request, 'index.html')
 
@@ -26,10 +36,9 @@ def student_login(request):
 
 
 def student_panel(request):
-    if 'student_id' not in request.session:
-        return redirect('index')
-    
-    student=Student.objects.get(id=request.session['student_id'])
+    student = _get_logged_in_student(request)
+    if not student:
+        return redirect('student_login')
 
     return render(request,'student_panel.html',{'student':student})
 
@@ -39,10 +48,9 @@ def student_logout(request):
     return redirect('index')
 
 def edit_student(request):
-    if 'student_id' not in request.session:
-        return redirect('index')
-    
-    student=Student.objects.get(id=request.session['student_id'])
+    student = _get_logged_in_student(request)
+    if not student:
+        return redirect('student_login')
     error=""
     if request.method == 'POST':
         student.name=request.POST.get('name')
@@ -54,17 +62,18 @@ def edit_student(request):
     return render(request,'edit_student.html',{'student':student,'error':error})
 
 def student_result(request):
-    student = Student.objects.get(id=request.session['student_id'])
+    student = _get_logged_in_student(request)
+    if not student:
+        return redirect('student_login')
     results = Result.objects.filter(student=student)
     return render(request, 'student_result.html', {'results': results})
 
 
 
 def student_attendance(request):
-    if 'student_id' not in request.session:
+    student = _get_logged_in_student(request)
+    if not student:
         return redirect('student_login')
-
-    student = Student.objects.get(id=request.session['student_id'])
     today = date.today()
 
     today_attendance = Attendances.objects.filter(
@@ -82,7 +91,9 @@ def student_attendance(request):
     )
 
 def student_notice(request):
-    student = Student.objects.get(id=request.session['student_id'])
+    student = _get_logged_in_student(request)
+    if not student:
+        return redirect('student_login')
 
     notices = Notice.objects.filter(
         department=student.department,
@@ -96,12 +107,16 @@ def student_notice(request):
 
 
 def contact_faculty(request):
-    student=Student.objects.get(id=request.session['student_id'])
+    student = _get_logged_in_student(request)
+    if not student:
+        return redirect('student_login')
     faculty_list=Faculty.objects.filter(department=student.department)
     return render(request,'contact_faculty.html',{'student':student,'faculty_list':faculty_list})
 
 def send_message(request,faculty_id):
-    student=Student.objects.get(id=request.session['student_id'])
+    student = _get_logged_in_student(request)
+    if not student:
+        return redirect('student_login')
     faculty=Faculty.objects.get(id=faculty_id)
     
     if request.method=='POST':

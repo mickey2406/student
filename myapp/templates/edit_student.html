@@ -1,31 +1,44 @@
-<nav>
-        <a href="/">Home</a> 
-        <a href="{% url "edit_student" %}">EDIT PROFILE</a> 
-        <a href="{% url 'student_result' %}">VIEW RESULTS</a>
-        <a href="{% url 'student_attendance' %}">VIEW ATTENDANCE</a>
-        <a href="{% url 'student_notice' %}">NOTICE BOARD</a>
-        <a href="{% url 'contact_faculty' %}">CONTACT FACULTY</a>
-        <a href="{% url 'student_logout' %}">LOGOUT</a>
-</nav>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <a href="/">Home</a>
+            <a href="{% url 'edit_student' %}">Edit Profile</a>
+            <a href="{% url 'student_result' %}">View Results</a>
+            <a href="{% url 'student_attendance' %}">View Attendance</a>
+            <a href="{% url 'student_notice' %}">Notice Board</a>
+            <a href="{% url 'contact_faculty' %}">Contact Faculty</a>
+            <a href="{% url 'student_logout' %}">Logout</a>
+        </nav>
 
-<h1>EDIT STUDENT</h1>
-<br>
-<br>
+        <section class="card">
+            <h1>Edit Student</h1>
+            <form method="POST">
+                {% csrf_token %}
 
-<form method="POST">
-    {% csrf_token %}
+                <label>Name:</label>
+                <input type="text" name="name" value="{{ student.name }}">
 
-    <label>Name:</label><br>
-    <input type="text" name="name" value="{{ student.name }}"><br><br>
+                <label>DOB:</label>
+                <input type="date" name="dob" value="{{ student.dob }}">
 
-    <label>DOB:</label><br>
-    <input type="date" name="dob" value="{{ student.dob }}"><br><br>
+                <label>Roll Number:</label>
+                <input type="text" name="roll_number" value="{{ student.roll_number }}">
 
-    <label>Roll Number:</label><br>
-    <input type="text" name="roll_number" value="{{ student.roll_number }}"><br><br>
+                <label>Password:</label>
+                <input type="password" name="password" value="{{ student.password }}">
 
-    <label>Password:</label><br>
-    <input type="password" name="password" value="{{ student.password }}"><br><br>
-
-    <button type="submit">Save Changes</button>
-</form>
+                <button type="submit">Save Changes</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

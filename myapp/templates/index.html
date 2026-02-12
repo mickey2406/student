@@ -1,12 +1,24 @@
-<html>
-    </html>
-    <head>
-        <title>My App</title>
-    </head>
-    <body>
-        <nav>
-            <a href="/">Home</a> |
-            <a href="{% url "student_login" %}">Student Login</a> 
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <a href="/">Home</a>
+            <a href="{% url 'student_login' %}">Student Login</a>
+            <a href="/admin/">Admin Login</a>
         </nav>
-    </body> 
+
+        <section class="card">
+            <h1>Student Management Portal</h1>
+            <p class="muted">Login as a student to view profile, marks, attendance, notices, and contact faculty.</p>
+        </section>
+    </div>
+</body>
 </html>

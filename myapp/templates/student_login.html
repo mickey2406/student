@@ -1,14 +1,36 @@
-<form method="POST">
-    {% csrf_token %}
-    <label>Name: </label><br>
-    <input type="text" name="name" required><br><br>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <a href="/">Home</a>
+            <a href="{% url 'student_login' %}">Student Login</a>
+        </nav>
 
-    <label>Password:</label><br>
-    <input type="password" name="password" required><br><br>
+        <section class="card">
+            <h1>Student Login</h1>
+            <form method="POST">
+                {% csrf_token %}
+                <label>Name:</label>
+                <input type="text" name="name" required>
 
-    <button type="submit"> Login </button>
+                <label>Password:</label>
+                <input type="password" name="password" required>
 
-    {%if error%}
-        <p style="color:red;">{{ error }}</p>
-    {% endif %}
-</form>
+                <button type="submit">Login</button>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+            </form>
+        </section>
+    </div>
+</body>
+</html>

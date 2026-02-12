@@ -1,26 +1,44 @@
-<nav>
-        <a href="/">Home</a> 
-        <a href="{% url "edit_student" %}">EDIT PROFILE</a> 
-        <a href="{% url 'student_result' %}">VIEW RESULTS</a>
-        <a href="{% url 'student_attendance' %}">VIEW ATTENDANCE</a>
-        <a href="{% url 'student_notice' %}">NOTICE BOARD</a>
-        <a href="{% url 'contact_faculty' %}">CONTACT FACULTY</a>
-        <a href="{% url 'student_logout' %}">LOGOUT</a>
-</nav>
-<table border="1">
-    <tr>
-        <th>Semester</th>
-        <th>Marks</th>
-        <th>Total Marks</th>
-        <th>Grade</th>
-    </tr>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <a href="/">Home</a>
+            <a href="{% url 'edit_student' %}">Edit Profile</a>
+            <a href="{% url 'student_result' %}">View Results</a>
+            <a href="{% url 'student_attendance' %}">View Attendance</a>
+            <a href="{% url 'student_notice' %}">Notice Board</a>
+            <a href="{% url 'contact_faculty' %}">Contact Faculty</a>
+            <a href="{% url 'student_logout' %}">Logout</a>
+        </nav>
 
-    {% for r in results %}
-    <tr>
-        <td>{{ r.semester }}</td>
-        <td>{{ r.marks }}</td>
-        <td>{{ r.total_marks }}</td>
-        <td>{{ r.grade }}</td>
-    </tr>
-    {% endfor %}
-</table>
+        <section class="card">
+            <h1>Semester Results</h1>
+            <table>
+                <tr>
+                    <th>Semester</th>
+                    <th>Marks</th>
+                    <th>Total Marks</th>
+                    <th>Grade</th>
+                </tr>
+
+                {% for r in results %}
+                <tr>
+                    <td>{{ r.semester }}</td>
+                    <td>{{ r.marks }}</td>
+                    <td>{{ r.total_marks }}</td>
+                    <td>{{ r.grade }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+    </div>
+</body>
+</html>
