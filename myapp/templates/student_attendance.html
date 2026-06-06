@@ -20,16 +20,22 @@
         </nav>
 
         <section class="card">
-            <h1>Today's Attendance</h1>
+            <h1>Attendance</h1>
             <table>
                 <tr>
+                    <th>Date</th>
                     <th>Lecture</th>
                     <th>Status</th>
                 </tr>
-                {% for a in today_attendance %}
+                {% for a in attendance_records %}
                 <tr>
+                    <td>{{ a.date }}</td>
                     <td>Lecture {{ a.lecture.number }}</td>
                     <td>{% if a.present %}Present{% else %}Absent{% endif %}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No attendance records found.</td>
                 </tr>
                 {% endfor %}
             </table>

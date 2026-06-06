@@ -1,6 +1,5 @@
 from django.shortcuts import render,redirect
 from .models import *
-from datetime import date
 # Create your views here.
 
 def _get_logged_in_student(request):
@@ -74,19 +73,14 @@ def student_attendance(request):
     student = _get_logged_in_student(request)
     if not student:
         return redirect('student_login')
-    today = date.today()
-
-    today_attendance = Attendances.objects.filter(
-        student=student,
-        date=date.today()
-    )
+    attendance_records = Attendances.objects.filter(student=student).order_by('-date', 'lecture__number')
 
     return render(
         request,
         'student_attendance.html',
         {
             'student': student,
-            'today_attendance': today_attendance,
+            'attendance_records': attendance_records,
         }
     )
 
